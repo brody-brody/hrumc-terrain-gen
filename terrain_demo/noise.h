@@ -18,7 +18,7 @@ inline float lerp(float a, float b, float t)
 //   f''(0) = 0, f''(1) = 0  (no curvature jump either)
 inline float smoothstep(float t)
 {
-    // f(x) = 6t^5 - 15t^4 + 10t^3 
+    // f(t) = 6t^5 - 15t^4 + 10t^3 
     return    6*t*t*t*t*t - 15*t*t*t*t + 10*t*t*t;
 }
 
@@ -100,6 +100,7 @@ inline float fbm(float x, float y, int seed, int octaves, bool smooth)
         frequency *= 2.0f;
     }
 
+    // normalize the final value to a roughly -1 to 1 range
     return value / ampTotal;
 }
 
