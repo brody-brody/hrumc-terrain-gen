@@ -34,7 +34,7 @@ static int g_idxCount = 0;
 
 static float g_camYaw = 30.f;
 static float g_camPitch = 45.f;
-static float g_camDist = 6.f;
+static float g_camDist = 8.0f;
 
 static bool g_dragging = false;
 static double g_lastX = 0;
@@ -271,7 +271,7 @@ int main()
     gladLoadGL((GLADloadfunc)glfwGetProcAddress);
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_MULTISAMPLE);
-    glClearColor(0.10f, 0.10f, 0.14f, 1.f);
+    glClearColor(0.047f, 0.098f, 0.212f, 1.0f);
 
     g_shader = buildProgram();
     glGenVertexArrays(1, &g_vao);
@@ -282,7 +282,7 @@ int main()
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGui_ImplGlfw_InitForOpenGL(window, true);
-    ImGui_ImplOpenGL3_Init("#version 330");
+    ImGui_ImplOpenGL3_Init("#version 330 core");
     ImGui::StyleColorsDark();
     ImGui::GetStyle().WindowRounding = 6.f;
     ImGui::GetStyle().FrameRounding = 4.f;
@@ -306,18 +306,15 @@ int main()
 
     const char* modeDesc[] = 
     {
-        "Every vertex gets an independent uniform random value in [-1,1].",
+        "Every vertex gets an independent uniform random value in [-1,1]",
 
-        "Random unit gradient vectors at grid corners.\n"
-        "Influence = dot(g_c, P - c) - measures alignment of\n"
-        "the offset vector with the gradient.\n\n"
-        "Blending uses linear interpolation → creases visible\nat grid boundaries.",
+        "Random unit gradient vectors at grid corners\n",
 
-        "Same gradient noise with interpolation, but blending uses the smoothstep function:\n\n"
+        "Same gradient noise with interpolation, but blending uses the smoothstep function\n\n"
         "  f(t) = 6t^5 - 15t^4 + 10t^3\n",
 
         "Each octave doubles frequency (more detail)\n"
-        "and halves amplitude (less contribution).",
+        "and halves amplitude (less contribution)",
     };
 
     int prevMode = g_mode, prevOctaves = g_octaves, prevSeed = g_seed;
